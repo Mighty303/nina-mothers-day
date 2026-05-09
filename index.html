@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>母亲节快乐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+      * { font-family: 'Nunito', sans-serif; }
+
+      body {
+        background: #fff0f5;
+        overflow-x: hidden;
+      }
+
+      /* Confetti canvas sits behind everything */
+      #confetti-canvas {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* All page content sits above confetti */
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .photo-card {
+        border-radius: 1rem;
+        border: 6px solid white;
+        box-shadow: 0 6px 24px rgba(255,105,180,0.15);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        overflow: hidden;
+        background: white;
+      }
+      .photo-card:hover {
+        transform: rotate(-1deg) scale(1.04);
+        box-shadow: 0 12px 36px rgba(255,105,180,0.3);
+      }
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .title-text {
+        background: linear-gradient(135deg, #ff6eb0, #ff9ecc, #ff6eb0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s infinite;
+        background-size: 200%;
+      }
+      @keyframes shimmer {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      .peppa-bounce {
+        animation: bounce 1.2s infinite alternate ease-in-out;
+        display: inline-block;
+      }
+      @keyframes bounce {
+        from { transform: translateY(0px); }
+        to   { transform: translateY(-12px); }
+      }
+
+      .heart {
+        display: inline-block;
+        animation: heartbeat 1s infinite;
+      }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50%       { transform: scale(1.3); }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="content">
+      <!-- Hero -->
+      <div class="flex flex-col items-center pt-10 pb-6 px-4 text-center">
+        <div class="peppa-bounce">
+          <img src="photos/peppa2.gif" alt="Peppa" class="h-36 mx-auto drop-shadow-lg"/>
+        </div>
+        <h1 class="title-text text-4xl md:text-5xl font-black mt-4 leading-tight">
+          To The Best Mother 🐷<br/>
+          <span class="text-3xl md:text-4xl">母亲节快乐</span>
+        </h1>
+        <p class="mt-3 text-pink-400 text-lg font-bold max-w-xl">
+          <span class="heart">❤️</span>
+          谢谢你即使很累也开车送我去学校和每天起早给我烧饭
+          <span class="heart">❤️</span>
+        </p>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 px-6 pb-16 max-w-4xl mx-auto">
+        <div class="photo-card"><img src="photos/mom.jpg"  alt=""/></div>
+        <div class="photo-card"><img src="photos/mom2.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom3.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom4.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom5.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom6.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom7.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom8.jpg" alt=""/></div>
+        <div class="photo-card"><img src="photos/mom9.jpg" alt=""/></div>
+      </div>
+    </div>
+
+    <script>
+      /* ── Confetti ─────────────────────────────────────────────── */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx    = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const COLORS  = ['#ff6eb0','#ffb3d9','#ff9ecc','#ffe0ef','#ffd700','#ff85c2','#fff'];
+      const SHAPES  = ['circle','rect','heart'];
+      const COUNT   = 120;
+
+      const pieces = Array.from({ length: COUNT }, () => ({
+        x:     Math.random() * window.innerWidth,
+        y:     Math.random() * window.innerHeight - window.innerHeight,
+        size:  4 + Math.random() * 8,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+        speed: 1.2 + Math.random() * 2.5,
+        drift: (Math.random() - 0.5) * 1.2,
+        spin:  (Math.random() - 0.5) * 0.08,
+        angle: Math.random() * Math.PI * 2,
+        opacity: 0.7 + Math.random() * 0.3,
+      }));
+
+      function drawHeart(ctx, x, y, size) {
+        const s = size * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x, y + s * 0.4);
+        ctx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.4);
+        ctx.bezierCurveTo(x - s, y + s * 0.9, x, y + s * 1.2, x, y + s * 1.5);
+        ctx.bezierCurveTo(x, y + s * 1.2, x + s, y + s * 0.9, x + s, y + s * 0.4);
+        ctx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of pieces) {
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle   = p.color;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          } else {
+            drawHeart(ctx, -p.size / 2, -p.size / 2, p.size);
+          }
+
+          ctx.restore();
+
+          p.y     += p.speed;
+          p.x     += p.drift;
+          p.angle += p.spin;
+
+          if (p.y > window.innerHeight + 20) {
+            p.y = -20;
+            p.x = Math.random() * window.innerWidth;
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>
